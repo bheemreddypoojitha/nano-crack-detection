@@ -83,7 +83,7 @@ class Tester:
                 all_probs.extend(probs.cpu().numpy())
 
         # Generate and print classification report
-        print("\n📊 CLASSIFICATION REPORT:")
+        print("\n CLASSIFICATION REPORT:")
         report = classification_report(all_labels, all_preds, target_names=['No Crack', 'Crack'], digits=4)
         print(report)
         
@@ -95,7 +95,7 @@ class Tester:
 
 
         # Generate visualizations
-        print("\n🎨 GENERATING VISUALIZATIONS...")
+        print("\n GENERATING VISUALIZATIONS...")
         plot_confusion_matrix(all_labels, all_preds, save_path=self.run_dir / 'confusion_matrix.png')
         plot_roc_curve(all_labels, all_probs, save_path=self.run_dir / 'roc_curve.png')
         
@@ -133,17 +133,11 @@ class Tester:
 
 
 if __name__ == '__main__':
-    # --- IMPORTANT ---
-    # You need to specify which training run you want to test.
-    # Find the folder in your 'results/' directory.
-    # Example: 'results/run_20251007_143000'
-    
-    # --- !! MODIFY THIS LINE !! ---
-    # To make this easy, let's find the LATEST run folder automatically
+
     results_path = Path(Config.RESULTS_DIR)
     all_runs = sorted([d for d in results_path.iterdir() if d.is_dir()])
     if not all_runs:
-        print("❌ No training runs found in 'results/'. Please run train.py first.")
+        print(" No training runs found in 'results/'. Please run train.py first.")
     else:
         latest_run_dir = all_runs[-1]
         print(f"▶️ Automatically selecting the latest run for testing: {latest_run_dir.name}")
