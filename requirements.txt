@@ -1,0 +1,14 @@
+torch
+torchvision
+opencv-python
+numpy
+scikit-learn
+matplotlib
+seaborn
+pillow
+albumentations
+timm
+tensorboard
+tqdm
+scikit-image
+kaggle
